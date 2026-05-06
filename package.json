@@ -1,0 +1,118 @@
+{
+  "name": "novel-predictor",
+  "displayName": "小说智能预测助手",
+  "description": "基于AI的小说续写预测，支持多版本切换",
+  "version": "0.0.1",
+  "publisher": "yourname",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onLanguage:plaintext"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "novel-predictor.nextSuggestion",
+        "title": "下一个预测版本",
+        "category": "小说助手"
+      },
+      {
+        "command": "novel-predictor.previousSuggestion",
+        "title": "上一个预测版本",
+        "category": "小说助手"
+      },
+      {
+        "command": "novel-predictor.acceptSuggestion",
+        "title": "接受预测",
+        "category": "小说助手"
+      },
+      {
+        "command": "novel-predictor.regenerate",
+        "title": "重新生成预测",
+        "category": "小说助手"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "novel-predictor.nextSuggestion",
+        "key": "alt+]",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "novel-predictor.previousSuggestion",
+        "key": "alt+[",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "novel-predictor.acceptSuggestion",
+        "key": "tab",
+        "when": "inlineSuggestionVisible && !editorReadonly"
+      },
+      {
+        "command": "novel-predictor.regenerate",
+        "key": "alt+r",
+        "when": "editorTextFocus && !editorReadonly"
+      }
+    ],
+    "configuration": {
+      "title": "小说智能预测助手",
+      "properties": {
+        "novelPredictor.ai.provider": {
+          "type": "string",
+          "default": "deepseek",
+          "enum": ["deepseek", "openai", "custom"],
+          "description": "AI 服务提供商"
+        },
+        "novelPredictor.ai.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key"
+        },
+        "novelPredictor.ai.model": {
+          "type": "string",
+          "default": "deepseek-chat",
+          "description": "模型名称"
+        },
+        "novelPredictor.ai.baseUrl": {
+          "type": "string",
+          "default": "https://api.deepseek.com",
+          "description": "API 地址"
+        },
+        "novelPredictor.suggestions.count": {
+          "type": "number",
+          "default": 3,
+          "description": "生成的候选版本数量"
+        },
+        "novelPredictor.predict.length": {
+          "type": "number",
+          "default": 150,
+          "description": "预测字数"
+        },
+        "novelPredictor.debounceDelay": {
+          "type": "number",
+          "default": 800,
+          "description": "防抖延迟（毫秒）"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "20.x",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.2.2"
+  },
+  "dependencies": {
+    "axios": "^1.6.2"
+  }
+}
